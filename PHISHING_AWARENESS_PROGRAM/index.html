@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Phishing Awareness Training | CodSoft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>PhishGuard Training</div>
+    <div class="nav-right">
+      <a class="navlink" href="#inspector">Inspector</a>
+      <a class="navlink" href="#cases">Case Studies</a>
+      <a class="navlink" href="#quiz">Quiz</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span>
+        <span class="track"><span class="thumb"></span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">CodSoft Cyber Security Internship</span>
+    <h1>Don't take <span>the bait.</span></h1>
+    <p class="lede">A hands-on training module for recognizing phishing emails, fraudulent websites, and social engineering attacks — before they cost you.</p>
+    <a class="hero-cta" href="#inspector">Start training ↓</a>
+    <div class="stat-pill">
+      <strong>#1</strong>
+      <span>Phishing remains the most common way attackers gain initial access to accounts and networks — one convincing message is often all it takes.</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The basics</span>
+      <h2>What is phishing, really?</h2>
+      <p>Phishing is a social engineering attack where a criminal impersonates a trusted contact or organization to trick you into revealing credentials, money, or access.</p>
+    </div>
+    <div class="point-row">
+      <div class="point">
+        <div class="n">01</div>
+        <h3>Deceptive sender</h3>
+        <p>Impersonates a bank, employer, vendor, or colleague you already trust.</p>
+      </div>
+      <div class="point">
+        <div class="n">02</div>
+        <h3>Urgency and fear</h3>
+        <p>Pressures you to act immediately, before you have time to think it through.</p>
+      </div>
+      <div class="point">
+        <div class="n">03</div>
+        <h3>A hidden payoff</h3>
+        <p>The end goal is always the same: your credentials, your money, or your access.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="inspector">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Try it yourself</span>
+      <h2>Inspect the email</h2>
+      <p>Click each numbered marker on the email below to reveal why it's a red flag.</p>
+    </div>
+    <div class="inspector-shell">
+      <div>
+        <div class="inspector-header">
+          <h3>Suspicious email — find all 5 red flags</h3>
+          <div class="found-counter" id="counter">0 / 5 red flags found</div>
+        </div>
+        <div class="mail-mock" id="mailmock">
+          <div class="mail-top">
+            <div class="mail-row"><span class="mail-label">From</span><span class="mail-val">Account Support &lt;security@paypa1-verify.com&gt;</span></div>
+            <div class="mail-row"><span class="mail-label">To</span><span class="mail-val">you@example.com</span></div>
+            <div class="mail-row"><span class="mail-label">Subject</span><span class="mail-val" style="font-weight:600;">Urgent: Verify your account within 24 hours</span></div>
+          </div>
+          <div class="mail-body">
+            <p>Dear Customer,</p>
+            <p>We detected unusual activity on your account. Failure to verify your identity within 24 hours will result in permanent suspension.</p>
+            <a class="fake-btn">Verify My Account</a>
+            <p>Please review the attached statement for details.</p>
+            <p style="font-size:12px; color:var(--muted);">📎 Account_Statement_Overdue.zip</p>
+          </div>
+          <div class="hotspot" style="top:34px; left:40%;" data-key="sender">1</div>
+          <div class="hotspot" style="top:88px; left:70%;" data-key="subject">2</div>
+          <div class="hotspot" style="top:150px; left:12%;" data-key="greeting">3</div>
+          <div class="hotspot" style="top:222px; left:20%;" data-key="link">4</div>
+          <div class="hotspot" style="top:284px; left:16%;" data-key="attachment">5</div>
+        </div>
+        <span class="reset-link" id="resetInspector">Reset markers</span>
+      </div>
+      <div class="hotspot-panel" id="hotspotPanel">
+        <p class="placeholder">Click a numbered marker on the email to see why it's suspicious.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Fake vs. real</span>
+      <h2>A padlock isn't proof</h2>
+      <p>The padlock icon means the connection is encrypted — not that the site itself is trustworthy. Always check the actual domain.</p>
+    </div>
+    <div class="url-grid">
+      <div class="browser">
+        <div class="browser-bar legit"><span class="lock">✓</span><span class="url">https://accounts.google.com/signin</span></div>
+        <div class="browser-body">
+          <span class="verdict legit">LEGITIMATE</span>
+          <ul>
+            <li>Domain exactly matches the real company</li>
+            <li>Standard subdomain structure</li>
+            <li>No extra words before the .com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="browser">
+        <div class="browser-bar fake"><span class="lock">✕</span><span class="url">https://accounts-google-secure.com/signin</span></div>
+        <div class="browser-body">
+          <span class="verdict fake">FRAUDULENT</span>
+          <ul>
+            <li>Brand name used as a decoy word, not the real domain</li>
+            <li>Extra words like "secure" added to look official</li>
+            <li>Often a newly registered, unfamiliar domain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Know the playbook</span>
+      <h2>Common social engineering techniques</h2>
+    </div>
+    <div class="tech-grid" id="techGrid"></div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Real-world impact</span>
+      <h2>Case studies</h2>
+      <p>Click a case to expand it.</p>
+    </div>
+    <div id="caseList"></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Before you go</span>
+      <h2>Practical tips checklist</h2>
+      <p>Check off each habit as you commit to it.</p>
+    </div>
+    <div class="checklist">
+      <div class="checklist-head">
+        <span style="font-family:var(--font-mono); font-size:12.5px; color:#AAB8CE;" id="progressLabel">0 / 6 complete</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div id="checkItems"></div>
+      <div class="checklist-done" id="checklistDone">✓ Nice work — you've completed the checklist.</div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Test yourself</span>
+      <h2>Quick quiz</h2>
+      <p>You'll get 4 random questions from a larger pool — answer order and wording may differ each time you take it.</p>
+    </div>
+    <div id="quizArea"></div>
+    <div class="quiz-result" id="quizResult">
+      <h3>Training complete</h3>
+      <div class="score" id="scoreText">0 / 4</div>
+      <p id="scoreMsg">Every red flag you can spot in ten seconds is an attack that doesn't work on you.</p>
+      <button class="retry-btn" id="retryBtn">Retake quiz</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Prepared by Suvendu — CodSoft Cyber Security Internship</p>
+    <p class="tags">#codsoft #internship #cybersecurity</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
